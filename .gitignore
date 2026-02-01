@@ -1,9 +1,15 @@
-# Build outputs
-output/
+# Build outputs (keep .gitkeep files)
+output/assets/*
+output/menus/*
+!output/assets/.gitkeep
+!output/menus/.gitkeep
 
 # Input files (user-provided)
 input/*.iso
 input/answer.toml
+
+# User configuration (use default.env as template)
+.env
 
 # OS files
 .DS_Store
