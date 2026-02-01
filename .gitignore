@@ -1,0 +1,17 @@
+# Build outputs
+output/
+
+# Input files (user-provided)
+input/*.iso
+input/answer.toml
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor files
+*.swp
+*.swo
+*~
+.idea/
+.vscode/

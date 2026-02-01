@@ -1,0 +1,23 @@
+#!ipxe
+goto proxmox ||
+
+:proxmox
+clear proxmox_choice
+set os Proxmox Auto-Install
+set pveversion 9.1-1
+set tftpserver tftp://192.168.68.56
+menu ${os}
+item --gap ${os} VE ${pveversion}
+item pve-auto-install ${space} Auto-Install
+choose proxmox_choice || goto proxmox_exit
+goto ${proxmox_choice}
+
+:pve-auto-install
+imgfree
+kernel ${tftpserver}/assets/vmlinuz vga=791 video=vesafb:ywrap,mtrr ramdisk_size=2147483648 rw quiet proxmox-start-auto-installer ${cmdline}
+initrd ${tftpserver}/assets/custom-initrd.img
+boot
+
+:proxmox_exit
+clear menu
+exit 0

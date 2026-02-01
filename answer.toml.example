@@ -1,0 +1,45 @@
+# Proxmox VE Auto-Install Answer File
+# Copy this file to input/answer.toml and customize for your environment
+# Documentation: https://pve.proxmox.com/wiki/Automated_Installation
+
+[global]
+keyboard = "en-us"
+country = "us"
+fqdn = "pve.example.com"
+mailto = "admin@example.com"
+timezone = "America/New_York"
+root_password = "ChangeMe123!"
+
+# Alternatively, use a hashed password (recommended for production)
+# Generate with: openssl passwd -6 'your-password'
+# root_password_hashed = "$6$rounds=..."
+
+[network]
+# Use DHCP
+source = "from-dhcp"
+
+# Or configure static IP:
+# source = "from-answer"
+# cidr = "192.168.1.100/24"
+# gateway = "192.168.1.1"
+# dns = "192.168.1.1"
+
+[disk-setup]
+# Filesystem: ext4, xfs, zfs, btrfs
+filesystem = "ext4"
+
+# Target disk(s) - use lsblk to find disk names
+disk_list = ["sda"]
+
+# For ZFS RAID:
+# filesystem = "zfs"
+# zfs.raid = "raid1"
+# disk_list = ["sda", "sdb"]
+
+# Disk selection filter (alternative to disk_list)
+# filter.ID_SERIAL_SHORT = ["SERIAL123"]
+
+# LVM options (for ext4/xfs)
+# lvm.maxvz = 0
+# lvm.maxroot = 50
+# lvm.minfree = 10
